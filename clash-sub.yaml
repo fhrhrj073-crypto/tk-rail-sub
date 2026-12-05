@@ -1,0 +1,32 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+dns:
+  enable: true
+  nameserver:
+    - 8.8.8.8
+    - 1.1.1.1
+proxies:
+  - name: "tk-rail-uganda"
+    type: vless
+    server: tk-rail-2387e556.ahumain.cranecloud.io
+    port: 443
+    uuid: a26f42f7-d36f-4a57-b441-3b132b06da3f
+    network: ws
+    tls: true
+    udp: true
+    servername: tk-rail-2387e556.ahumain.cranecloud.io
+    client-fingerprint: chrome
+    ws-opts:
+      path: /tk-rail
+      headers:
+        Host: tk-rail-2387e556.ahumain.cranecloud.io
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - tk-rail-uganda
+      - DIRECT
+rules:
+  - MATCH,PROXY
