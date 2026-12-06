@@ -22,11 +22,18 @@ proxies:
       path: /tk-rail
       headers:
         Host: tk-rail-2387e556.ahumain.cranecloud.io
+  - name: "urnetwork-de-fra"
+    type: http
+    server: 06h4ee27slultldechb3tqv589q8rlfvgndu5o5pfh6mlhgfrna3rc2ir8.by-us-fmt-5-edge-1.bringyour.com
+    port: 7143
+    tls: true
+    skip-cert-verify: false
 proxy-groups:
   - name: PROXY
     type: select
     proxies:
       - tk-rail-uganda
+      - urnetwork-de-fra
       - DIRECT
 rules:
   - MATCH,PROXY
